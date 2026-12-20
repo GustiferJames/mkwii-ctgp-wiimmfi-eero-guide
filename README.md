@@ -10,7 +10,7 @@ If you're trying to play **Mario Kart Wii** online through **CTGP-R** and **Wiim
 | --- | --- |
 | **`71010`** | Old pre-2014 Mario Kart Wii license with legacy Nintendo WFC friend list data, or GPCM server communication drop. |
 | **`61010`** | GPCM login/auth communication failure (TCP port `29900`) — happened on an older ~1-year-old license and on eero before network tweaks. |
-| **`52131` / `20100`** | Wii associated with Wi-Fi and got a local IP, but failed the internet/DNS connection test (e.g., during eero reboot or DNS hiccup). |
+| **`52131` / `20100`** | Wii associated with Wi-Fi and got a local IP, but failed the internet/DNS connection test (e.g., while eero was applying settings/rebooting). |
 
 ---
 
@@ -29,18 +29,16 @@ If you're trying to play **Mario Kart Wii** online through **CTGP-R** and **Wiim
 
 ### 3. Connect the Wii to Regular eero Wi-Fi via Manual Setup
 - In **Wii Settings → Internet → Connection Settings**, choose **Wireless Connection → Manual Setup** and type your eero SSID and Wi-Fi password manually (if the Wii doesn't see the 2.4 GHz network cleanly in automatic search).
-- Set:
+- Leave IP and DNS on automatic:
   - **Auto-Obtain IP Address:** `Yes`
-  - **Auto-Obtain DNS:** `No`
-    - **Primary DNS:** `1.1.1.1`
-    - **Secondary DNS:** `8.8.8.8`
-    - *(Do **not** enter a custom Wiimmfi patcher DNS when using CTGP-R — CTGP-R patches Wiimmfi automatically.)*
-- Save and run the **Connection Test** (fixes `52131` / `20100`).
+  - **Auto-Obtain DNS:** `Yes`
+  - *(Do **not** enter a custom Wiimmfi patcher DNS when using CTGP-R — CTGP-R patches Wiimmfi automatically.)*
+- Save and run the **Connection Test**.
 
 ### 4. Configure eero App Settings
 Open the **eero app → Settings → Advanced networking** (called **Network settings** on some versions):
 
-1. **UPnP:** `On`
+1. **UPnP:** `Off`
 2. **DNS → Local DNS caching:** `Off`
 3. **IPv6:** `Off` *(tapping Save will reboot the eero network for ~1–2 minutes)*
 4. *(If you have a paid **eero Plus** subscription)*: under **Security & privacy → Network Controls**, disable **Advanced Security / Ad Blocking** or allow `wiimmfi.de`.
